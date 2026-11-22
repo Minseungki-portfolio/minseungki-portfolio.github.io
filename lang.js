@@ -12,6 +12,7 @@
   });
 
   function apply(lang) {
+    document.documentElement.lang = lang;   // <html lang> 도 같이 바꿈
     targets.forEach(function (el) {
       el.innerHTML = lang === 'ko' ? el.dataset.ko : el.dataset.ja;
     });
