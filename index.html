@@ -4,25 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-ko="민승기 ｜ 포트폴리오">ミンスンギ ｜ ポートフォリオ</title>
-  <!-- 같은 폴더에 있는 style.css 파일을 불러옴 -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== 1. 상단 영역 (로고 + 메뉴) ===== -->
+  <!-- 상단 -->
   <header class="header">
     <a href="index.html" class="logo">MyPortfolio</a>
 
     <nav class="nav">
       <ul class="nav-list">
-        <!-- 클릭 시 해당 HTML 페이지로 이동 -->
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="career.html" data-ko="Career">キャリア</a></li>
         <li><a href="projects.html" data-ko="Projects">プロジェクト</a></li>
         <li><a href="contact.html" data-ko="Contact">お問い合わせ</a></li>
       </ul>
 
-      <!-- 언어 전환 스위치: 누른 쪽으로 흰색 배경이 미끄러지듯 이동 -->
       <div class="lang-switch" role="group" aria-label="言語切替">
         <span class="lang-thumb"></span>
         <button type="button" class="lang-option" data-lang="ja" aria-pressed="true">日本語</button>
@@ -31,16 +28,14 @@
     </nav>
   </header>
 
-  <!-- ===== 2. 메인 영역 (좌: 사진 / 우: 소개) ===== -->
+  <!-- 메인 -->
   <main class="main">
     <section class="intro">
 
-      <!-- 왼쪽: 사진 -->
       <div class="intro-image">
         <img src="images/profile.jpg" alt="プロフィール写真">
       </div>
 
-      <!-- 오른쪽: 간단한 설명 -->
       <div class="intro-text">
         <p class="intro-hello" data-ko="간호사에서 엔지니어로.">看護師から、エンジニアへ。</p>
         <h1 class="intro-title" data-ko="이용자 관점에서 개발하는 엔지니어,<br>민승기입니다.">利用者視点で開発するエンジニア、<br>ミンスンギです。</h1>
@@ -48,7 +43,6 @@
           医療現場で培ったチームワークと、課題を慎重に見極める力が私の強みです。開発でもユーザーやチームと向き合い、本当に必要とされるシステムを形にしていきます。
         </p>
 
-        <!-- 간단한 경력 -->
         <div class="career">
           <h2 class="career-title">Brief Career</h2>
           <ul class="career-list">

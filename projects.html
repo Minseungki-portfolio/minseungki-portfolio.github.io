@@ -19,7 +19,6 @@
         <li><a href="contact.html" data-ko="Contact">お問い合わせ</a></li>
       </ul>
 
-      <!-- 언어 전환 스위치: 누른 쪽으로 흰색 배경이 미끄러지듯 이동 -->
       <div class="lang-switch" role="group" aria-label="言語切替">
         <span class="lang-thumb"></span>
         <button type="button" class="lang-option" data-lang="ja" aria-pressed="true">日本語</button>
@@ -28,18 +27,15 @@
     </nav>
   </header>
 
-  <!-- ===== 2. 메인 영역 (프로젝트 목록) ===== -->
+  <!-- 메인 -->
   <main class="main">
     <div class="page">
 
-      <!-- 페이지 제목 -->
       <div class="page-head">
         <p class="intro-hello" data-ko="프로젝트">プロジェクト</p>
         <h1 class="intro-title">Projects</h1>
       </div>
 
-      <!-- ----- 프로젝트 1 ----- -->
-      <!-- 프로젝트를 추가하려면 <section class="card project"> ~ </section> 전체를 복사 -->
       <section class="card project">
         <h2 class="card-title" data-ko="감염병 전화문진·연락 관리 시스템 (infectcare)">感染症 電話問診・連絡管理システム（infectcare）</h2>
         <span class="timeline-date" data-ko="2026.09 — 현재 ｜ 개인 개발">2026.09 — 現在 ｜ 個人開発</span>
@@ -64,8 +60,6 @@
 
         <a href="https://github.com/Minseungki-portfolio/infectcare" class="btn" target="_blank" rel="noopener" data-ko="GitHub에서 소스 코드 보기 ↗">GitHubでソースコードを見る ↗</a>
 
-        <!-- 사진 슬라이더: 가로 스크롤 또는 ◀ ▶ 버튼으로 이동 -->
-        <!-- 사진을 추가하려면 <li class="slide"> 한 줄을 복사하고 src만 바꾸기 (사진을 누르면 크게 보기) -->
         <div class="slider">
           <button class="slider-btn prev" type="button" aria-label="前の写真">‹</button>
 
@@ -83,7 +77,7 @@
     </div>
   </main>
 
-  <!-- ===== 3. 사진 확대 팝업 (경력 페이지와 같은 모양) ===== -->
+  <!-- 팝업 -->
   <dialog class="photo-modal" id="photoModal">
     <button class="photo-close" type="button" aria-label="閉じる">×</button>
     <img class="photo-img" id="photoImg" src="" alt="">
@@ -95,7 +89,6 @@
     const modalImg = document.getElementById('photoImg');
     const modalTitle = document.getElementById('photoTitle');
 
-    // 사진을 누르면 팝업으로 크게 보기
     document.querySelectorAll('.slide-photo').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const img = btn.querySelector('img');
@@ -106,7 +99,6 @@
       });
     });
 
-    // × 버튼 또는 사진 바깥(어두운 배경)을 누르면 닫기 (ESC 키로도 닫힘)
     modal.querySelector('.photo-close').addEventListener('click', function () {
       modal.close();
     });
@@ -114,26 +106,22 @@
       if (e.target === modal) modal.close();
     });
 
-    // 사진 파일이 없으면 "写真を準備中です" 상자로 표시
     document.querySelectorAll('.slide img').forEach(function (img) {
       function showEmpty() {
         img.closest('.slide').classList.add('no-photo');
       }
 
-      // 이 코드가 실행되기 전에 이미 불러오기에 실패한 사진도 확인
       if (img.complete && img.naturalWidth === 0) {
         showEmpty();
       }
       img.addEventListener('error', showEmpty);
     });
 
-    // 슬라이더마다 ◀ ▶ 버튼 연결
     document.querySelectorAll('.slider').forEach(function (slider) {
       const track = slider.querySelector('.slider-track');
       const prev = slider.querySelector('.prev');
       const next = slider.querySelector('.next');
 
-      // 사진 한 장(+ 간격) 만큼 옆으로 이동
       function move(direction) {
         const slide = track.querySelector('.slide');
         const gap = parseFloat(getComputedStyle(track).gap) || 0;
@@ -143,7 +131,6 @@
       prev.addEventListener('click', function () { move(-1); });
       next.addEventListener('click', function () { move(1); });
 
-      // 맨 처음이면 ◀, 맨 끝이면 ▶ 버튼을 흐리게
       function updateButtons() {
         const max = track.scrollWidth - track.clientWidth - 1;
         prev.disabled = track.scrollLeft <= 0;
